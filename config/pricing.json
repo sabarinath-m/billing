@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "services": {
+    "storage": {
+      "billing_type": "flat_per_unit",
+      "params": { "rate": "0.02" }
+    },
+    "compute": {
+      "billing_type": "tiered",
+      "params": {
+        "tiers": [
+          { "up_to": "100",  "rate": "0.10" },
+          { "up_to": "1000", "rate": "0.08" },
+          { "up_to": null,   "rate": "0.05" }
+        ]
+      }
+    },
+    "api": {
+      "billing_type": "subscription_overage",
+      "params": {
+        "base_fee": "50",
+        "included_units": "1000000",
+        "overage_rate": "0.001"
+      }
+    },
+    "bandwidth": {
+      "billing_type": "graduated_capped",
+      "params": {
+        "max_charge": "500",
+        "tiers": [
+          { "up_to": "1000", "rate": "0.05" },
+          { "up_to": null,   "rate": "0.03" }
+        ]
+      }
+    }
+  }
+}
